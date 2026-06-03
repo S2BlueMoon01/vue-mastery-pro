@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================
+ *  THEME TOKENS — biến CSS cho cả Light & Dark mode
+ *  useTheme() thêm/bỏ class '.dark' trên <html>.
+ * ============================================================= */
+:root {
+  --bg: #f8fafc;
+  --bg-soft: #ffffff;
+  --bg-elev: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-soft: #475569;
+  --text-muted: #94a3b8;
+  --heading: #0f172a;
+  --inline-code-bg: #eef2f7;
+  --inline-code-text: #2f8a62;
+  --table-head: #f1f5f9;
+}
+.dark {
+  --bg: #020617;
+  --bg-soft: #0f172a;
+  --bg-elev: #1e293b;
+  --border: #1e293b;
+  --text: #cbd5e1;
+  --text-soft: #94a3b8;
+  --text-muted: #64748b;
+  --heading: #f1f5f9;
+  --inline-code-bg: #1e293b;
+  --inline-code-text: #42d392;
+  --table-head: #1e293b;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .3s ease, color .3s ease;
+}
+::selection { background: #42b88355; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 99px; border: 2px solid transparent; background-clip: content-box; opacity:.5; }
+
+/* =============================================================
+ *  PROSE — style cho nội dung bài học (theme-aware)
+ * ============================================================= */
+.prose-vue h2 { font-size: 1.9rem; font-weight: 800; margin: .2rem 0 1rem; letter-spacing: -.02em; color: var(--heading); }
+.prose-vue h3 { font-size: 1.3rem; font-weight: 700; margin: 2rem 0 .75rem; color: #42b883; }
+.prose-vue h4 { font-size: 1.05rem; font-weight: 700; margin: 1.4rem 0 .5rem; color: var(--heading); }
+.prose-vue p  { line-height: 1.8; margin: .75rem 0; color: var(--text); }
+.prose-vue ul { margin: .5rem 0 1rem; padding-left: 1.25rem; list-style: disc; color: var(--text); }
+.prose-vue ol { margin: .5rem 0 1rem; padding-left: 1.25rem; list-style: decimal; color: var(--text); }
+.prose-vue li { margin: .35rem 0; line-height: 1.7; }
+.prose-vue a  { color: #42b883; text-decoration: underline; text-underline-offset: 3px; }
+.prose-vue strong { color: var(--heading); font-weight: 700; }
+.prose-vue code:not([class*="language-"]) {
+  background: var(--inline-code-bg); color: var(--inline-code-text);
+  padding: .15rem .4rem; border-radius: .35rem;
+  font-family: 'JetBrains Mono', monospace; font-size: .85em; border: 1px solid var(--border);
+}
+.prose-vue table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .92rem; }
+.prose-vue th, .prose-vue td { border: 1px solid var(--border); padding: .6rem .8rem; text-align: left; }
+.prose-vue th { background: var(--table-head); color: var(--heading); font-weight: 600; }
+.prose-vue td { color: var(--text); }
+
+/* =============================================================
+ *  CODE BLOCK + COPY BUTTON (bao quanh <pre> do CodeBlock render)
+ * ============================================================= */
+.code-wrap { position: relative; margin: 1rem 0; }
+.code-wrap pre[class*="language-"] {
+  border-radius: .75rem; margin: 0; font-size: .85rem;
+  border: 1px solid var(--border); padding: 1rem 1rem; overflow-x: auto;
+  background: #0b1120;
+}
+.dark .code-wrap pre[class*="language-"] { background: #0b1120; }
+:root:not(.dark) .code-wrap pre[class*="language-"] { background: #1e293b; }
+.code-wrap .copy-btn {
+  position: absolute; top: .55rem; right: .55rem;
+  font-size: 11px; padding: .25rem .6rem; border-radius: .4rem;
+  background: rgba(148,163,184,.15); color: #cbd5e1; border: 1px solid rgba(148,163,184,.2);
+  cursor: pointer; opacity: 0; transition: opacity .2s, background .2s; backdrop-filter: blur(4px);
+}
+.code-wrap:hover .copy-btn { opacity: 1; }
+.code-wrap .copy-btn:hover { background: rgba(66,184,131,.3); color: #fff; }
+.code-wrap .copy-btn.copied { background: #42b883; color: #fff; opacity: 1; }
+.code-lang {
+  position: absolute; top: .55rem; left: .9rem; font-size: 10px;
+  text-transform: uppercase; letter-spacing: .08em; color: #64748b; font-family: 'JetBrains Mono', monospace;
+}
+
+/* PrismJS — Tomorrow Night palette (tự host, không cần CDN) */
+code[class*="language-"], pre[class*="language-"] {
+  color: #ccd6f6; text-shadow: none; font-family: 'JetBrains Mono', monospace;
+  direction: ltr; text-align: left; white-space: pre; word-spacing: normal; word-break: normal;
+  line-height: 1.6; tab-size: 2; hyphens: none;
+}
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: #6a7587; }
+.token.punctuation { color: #93a1b5; }
+.token.property, .token.tag, .token.boolean, .token.number, .token.constant, .token.symbol, .token.deleted { color: #e2777a; }
+.token.selector, .token.attr-name, .token.string, .token.char, .token.builtin, .token.inserted { color: #98c379; }
+.token.operator, .token.entity, .token.url, .language-css .token.string, .style .token.string { color: #56b6c2; }
+.token.atrule, .token.attr-value, .token.keyword { color: #c678dd; }
+.token.function, .token.class-name { color: #61afef; }
+.token.regex, .token.important, .token.variable { color: #d19a66; }
+.token.important, .token.bold { font-weight: bold; }
+.token.italic { font-style: italic; }
+
+/* Transition fade dùng cho demo */
+.fade-enter-active, .fade-leave-active { transition: opacity .3s ease, transform .3s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; transform: translateY(6px); }
+
+/* Khi in chứng chỉ */
+@media print {
+  body * { visibility: hidden; }
+  .certificate-print, .certificate-print * { visibility: visible; }
+  .certificate-print { position: absolute; inset: 0; }
+}
